@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ag Compass | Tribal Lease and Water Value</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.ico">
+<style>
+:root{--navy:#15243c;--navy-deep:#0d1828;--copper:#d17a3d;--copper-deep:#a55a26;--cream:#f7f3ec;--ink:#1b2433;--muted:#5d6675;--line:#d9d2c6;--good:#1f7a4d;--bad:#b23b2a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.45}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;color:var(--navy);margin:0 0 .4em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header.mast{background:var(--navy);color:#fff;border-bottom:4px solid var(--copper)}
+.mast .wrap{display:flex;align-items:center;gap:14px;padding:12px 18px}
+.mast img{width:64px;height:64px;border-radius:50%}
+.mast h1{color:#fff;font-size:24px;margin:0}
+.mast .sub{color:var(--copper);font-size:14px}
+.mast .contact{margin-left:auto;text-align:right;font-size:13px;color:#e8e2d8}
+.mast a{color:#f3c9a5}
+nav.top{font-size:13px;padding:6px 0}
+nav.top a{color:var(--copper-deep);margin-right:14px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+section h2{font-size:20px;border-bottom:2px solid var(--copper);padding-bottom:4px}
+.summary{border-left:6px solid var(--copper)}
+.summary ol{margin:.3em 0 .3em 1.2em;padding:0}
+.summary li{margin:.35em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 16px}
+label{display:block;font-size:13px;color:var(--muted)}
+input{font:inherit;width:100%;padding:5px 7px;border:1px solid #b9b1a3;border-radius:6px;background:#fffdf8}
+input.num{text-align:right}
+input:focus{outline:2px solid var(--copper)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:right;vertical-align:middle}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--navy);color:#fff;font-weight:600;font-size:12.5px}
+td input{width:86px;padding:3px 5px}
+td.out{font-variant-numeric:tabular-nums}
+.neg{color:var(--bad)}.pos{color:var(--good)}
+.na{color:var(--muted);font-style:italic}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fbf8f2}
+.kpi .v{font-size:22px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.kpi .l{font-size:12.5px;color:var(--muted)}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:6px;font-size:13px}
+details summary{cursor:pointer;color:var(--copper-deep);font-weight:600}
+details p,details li{color:#333}
+.btn{background:var(--copper);color:#fff;border:0;border-radius:999px;padding:8px 16px;font:600 14px inherit;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--copper-deep);border:1px solid var(--copper)}
+.note{font-size:12.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;background:#f1e3d6;color:#7a4219;margin-left:4px}
+ol.sources li{margin:.3em 0;font-size:13px;word-break:break-word}
+footer{font-size:12px;color:var(--muted);padding:10px 0 30px}
+.print-only{display:none}
+@media print{
+  @page{size:letter;margin:0.55in 0.5in}
+  body{background:#fff;font-size:11pt}
+  .no-print{display:none!important}
+  .print-only{display:block}
+  header.mast{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section{border:0;padding:4px 0;margin:8px 0;break-inside:auto}
+  section h2{font-size:15pt}
+  .summary{border-left:4px solid var(--copper);padding-left:10px}
+  input{border:0;background:transparent;padding:0;width:auto;min-width:0;text-align:right;font-weight:600}
+  details{border:0}
+  details>summary{list-style:none;color:var(--navy)}
+  details>summary::-webkit-details-marker{display:none}
+  table{font-size:8pt;table-layout:fixed}
+  #crops div{overflow:visible!important}
+  th{font-size:7.5pt;padding:3px}
+  td{padding:3px}
+  td input{width:100%!important;font-size:8pt;padding:0!important}
+  input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  th:first-child,td:first-child{width:18%}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .kpi{break-inside:avoid}
+  a{color:var(--ink);text-decoration:none}
+  ol.sources a::after{content:" " attr(href);font-size:8.5pt;color:#555}
+  .pagebreak{break-before:page}
+}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <img src="assets/ag_compass_logo_copper.png" alt="Ag Compass logo" width="64" height="64">
+    <div>
+      <h1>Ag Compass: Tribal Lease and Water Value</h1>
+      <div class="sub">Farm lease and water-right analysis for tribal lessors, from public data</div>
+    </div>
+    <div class="contact">Lange Global Marketing LLC<br>Jim Lange<br><a href="mailto:LangeGlobalMarketing@protonmail.com">LangeGlobalMarketing@protonmail.com</a><br>602-499-8096</div>
+  </div>
+</header>
+<div class="wrap">
+<nav class="top no-print"><a href="./">Ag Compass home</a><a href="#inputs">Farm inputs</a><a href="#crops">Crop returns</a><a href="#lease">Lease value</a><a href="#water">Water value</a><a href="#sources">Sources</a></nav>
+
+<div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0">
+  <button class="btn" id="printBtn">Print or save council report (PDF)</button>
+  <button class="btn ghost" id="qmBtn">Load Quail Mesa sample</button>
+  <button class="btn ghost" id="blankBtn">Start a new farm (keep sourced crop defaults)</button>
+</div>
+
+<section class="print-only">
+  <h2 id="rptTitle">Lease and Water Value Report</h2>
+  <p class="note">Prepared by Lange Global Marketing LLC from public sources only. Report date: <span id="rptDate"></span>. This is a decision-support analysis for the tribe, its Attorney General's office and counsel. It is not an appraisal under 25 CFR 162 and does not replace a BIA-approved valuation.</p>
+</section>
+
+<section class="summary" id="summary">
+  <h2>What this means for lease and water negotiations</h2>
+  <ol id="sumList"></ol>
+  <p class="note">All figures recalculate from the inputs below. Items marked "assumption" are not sourced facts.</p>
+</section>
+
+<section id="inputs">
+  <h2>Farm inputs</h2>
+  <div class="grid">
+    <div><label for="farm">Farm or lease name</label><input id="farm" type="text"></div>
+    <div><label for="lessor">Lessor (tribe)</label><input id="lessor" type="text"></div>
+    <div><label for="grossAc">Gross acres</label><input id="grossAc" class="num" type="number" step="0.1"></div>
+    <div><label for="irrAc">Irrigated acres</label><input id="irrAc" class="num" type="number" step="0.1"></div>
+    <div><label for="divAF">Diversion, AF per irrigated acre</label><input id="divAF" class="num" type="number" step="0.01"></div>
+    <div><label for="cuAF">Consumptive use, AF per irrigated acre</label><input id="cuAF" class="num" type="number" step="0.01"></div>
+    <div><label for="waterPrice">Water value if leased or conserved, $ per AF of consumptive use</label><input id="waterPrice" class="num" type="number" step="1"></div>
+    <div><label for="curRent">Current lease rent, $ per acre per year <span class="tag">enter from lease</span></label><input id="curRent" class="num" type="number" step="1" placeholder="not public"></div>
+    <div><label for="share">Lessor share of crop residual, % <span class="tag">assumption</span></label><input id="share" class="num" type="number" step="1"></div>
+    <div><label for="compRent">Comparable cash rent, $ per acre</label><input id="compRent" class="num" type="number" step="1"></div>
+  </div>
+  <details><summary>Sources and method for farm inputs</summary>
+    <ul id="farmSrc"></ul>
+  </details>
+</section>
+
+<section id="crops">
+  <h2>Crop returns to land and water</h2>
+  <div style="overflow-x:auto">
+  <table id="cropTable">
+    <thead><tr>
+      <th>Crop</th><th>Share of acres %</th><th>Price $/unit</th><th>Yield units/ac</th><th>Other revenue $/ac</th><th>Cost before rent $/ac</th><th>Applied water AF/ac</th>
+      <th>Residual to land and water $/ac</th><th>Residual per applied AF</th><th>Water value $/ac if conserved</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+  <p class="note">Residual = price x yield + other revenue, minus all costs except land rent. It is the most a tenant could pay for land and water before any return to management. Blank cells mean no public La Paz budget exists; those crops are left out of totals until farm records are entered.</p>
+  <details><summary>Sources and method for each crop</summary>
+    <ul id="cropSrc"></ul>
+  </details>
+</section>
+
+<section id="lease">
+  <h2>Lease value: fair annual rental indicators</h2>
+  <div class="kpis" id="leaseKpis"></div>
+  <details><summary>Method</summary>
+    <p>25 CFR 162.222(a) requires an agricultural lease to pay a fair annual rental at the start of the term, unless the tribe negotiates a lesser amount under 162.222(b). 25 CFR 162.003 defines fair annual rental as the rent the tract "would most probably command in an open and competitive market." Three indicators are shown:</p>
+    <ol>
+      <li><b>Income (residual) indicator:</b> acreage-weighted crop residual for the crops with complete public data, times the lessor share input. A 100% share is the full rent-paying capacity; an appraiser may allow the tenant a return for management and risk, which lowers the share. The share is an assumption.</li>
+      <li><b>Comparable rent indicator:</b> the cash rent the University of Arizona La Paz County budgets carry as a cost. It is a budget assumption for a representative farm, not a market survey of reservation leases.</li>
+      <li><b>Water opportunity indicator:</b> consumptive use per acre times the water value per AF. It is what the same acre earned when its water was conserved instead of farmed. It depends on a buyer or program being available and on the tribe's water-right terms.</li>
+    </ol>
+    <p>None of these is an appraisal. BIA relies on an appraisal or other appropriate valuation method; these indicators are for preparing that discussion.</p>
+  </details>
+</section>
+
+<section id="water">
+  <h2>Water value comparison</h2>
+  <div class="kpis" id="waterKpis"></div>
+  <details><summary>Method</summary>
+    <p>Farming value per AF divides each crop's residual by its applied water from the UA budget. Conservation value uses the farm's consumptive use, because Reclamation's Pilot System Conservation Program paid on consumptive use reduction. The farm-wide figures multiply per-acre values by irrigated acres. Consumptive use is a farm average from Reclamation's agreement, not crop by crop.</p>
+  </details>
+</section>
+
+<section id="terms">
+  <h2>Lease terms counsel may check</h2>
+  <ul>
+    <li><b>Rent standard:</b> fair annual rental at the start of the term, fixed or share-based (25 CFR 162.222(a)). The tribe may negotiate less for tribal land (162.222(b)).</li>
+    <li><b>Rent adjustments:</b> required if the term runs more than five years, with the method, who adjusts, effective dates and dispute process stated, unless the rent is share-based or a tribal policy provides otherwise (162.223).</li>
+    <li><b>Term:</b> generally no more than ten years unless substantial investment is required, up to 25 years; no option to renew and no holdover (162.229).</li>
+    <li><b>Irrigation charges:</b> within an Indian irrigation project the tenant pays operation and maintenance charges during the term (162.228(b)).</li>
+    <li><b>Late payment:</b> the lease must state the interest rate on late rent (162.225).</li>
+    <li><b>Water:</b> conservation or leasing of the water may require the leased acres to be fallowed, so the lease should address how water conservation and fallowing interact with the tenant's rights. This is a drafting point for counsel, not a legal conclusion.</li>
+  </ul>
+</section>
+
+<section id="sources" class="pagebreak">
+  <h2>Sources</h2>
+  <ol class="sources" id="srcList"></ol>
+  <p class="note">Assumptions: lessor share of residual; use of 2024 budget costs without inflation; use of a farm-average consumptive use for every crop; durum wheat standing in for "small grain." Arizona state prices for wheat, sorghum and cotton are not published monthly by NASS, so the UA budget prices are used for those crops.</p>
+</section>
+
+<footer>Ag Compass is a decision-support tool. It is not legal, appraisal, water-rights or lending advice. Mention of Reclamation, BIA, USDA, the University of Arizona or any tribe does not imply endorsement. Prepared by Lange Global Marketing LLC, LangeGlobalMarketing@protonmail.com, 602-499-8096.</footer>
+</div>
+
+<script>
+const S = {
+  usbr11: {t:"U.S. Bureau of Reclamation, System Conservation Implementation Agreement with CRIT for Quail Mesa Farm (2019 Decree Accounting Report, item 11)", u:"https://www.usbr.gov/lc/region/g4000/4200Rpts/DecreeRpt/2019/11.pdf"},
+  usbr24: {t:"U.S. Bureau of Reclamation, CRIT Extraordinary Conservation ICS documents, Table 1 Exhibit A 2020 (2019 Decree Accounting Report, item 24)", u:"https://www.usbr.gov/lc/region/g4000/4200Rpts/DecreeRpt/2019/24.pdf"},
+  pilot: {t:"U.S. Bureau of Reclamation, Pilot System Conservation Program project table", u:"https://www.usbr.gov/lc/region/programs/PilotSysConsProg/pilotsystem.html"},
+  ua: {t:"University of Arizona Cooperative Extension, az2139 (June 2025), Arizona Agricultural Enterprise Budgets: La Paz County's 2024 Field Crops' Production Budgets", u:"https://extension.arizona.edu/sites/default/files/2025-07/az2139_Arizona-Agricultural-Enterprise-Budgets-La-Paz-County-2024-Field-Crop-Production-Budgets.pdf"},
+  nass: {t:"USDA NASS, Agricultural Prices (agpr1026), released October 30, 2026: Arizona hay prices received, September 2026", u:"https://esmis.nal.usda.gov/sites/default/release-files/796128/agpr1026.pdf"},
+  cfr: {t:"25 CFR Part 162, Subpart B, Agricultural Leases (eCFR), sections 162.222 to 162.229; definition of fair annual rental in 162.003", u:"https://www.ecfr.gov/current/title-25/chapter-I/subchapter-H/part-162"}
+};
+function L(k){return `<a href="${S[k].u}" target="_blank" rel="noopener">${S[k].t}</a>`}
+
+const CROPS0 = [
+ {id:"alf",name:"Alfalfa hay",unit:"ton",share:58,price:210,yield:8,other:0,cost:1429.71,af:5,
+  src:"Price: NASS agpr1026, Arizona alfalfa hay prices received, September 2026, $210/ton (UA budget used $240.20). Yield 8.00 tons, flood water 5.00 AF, costs: UA az2139 La Paz 2024 alfalfa hay budget. Cost before rent = total annual costs $1,270.85 minus $170 rent, plus establishment $1,156.58 minus $170 rent spread over 3 years ($328.86) = $1,429.71.", s:["nass","ua"]},
+ {id:"dur",name:"Small grain (durum wheat)",unit:"bu",share:4,price:8.82,yield:110,other:0,cost:1089.93,af:3.5,
+  src:"UA az2139 La Paz 2024 durum budget: $8.82/bu, 110 bu, 3.50 AF; total annual costs $1,259.93 minus $170 rent = $1,089.93. Durum stands in for 'small grain' (assumption).", s:["ua"]},
+ {id:"ww",name:"Winter wheat (alternative)",unit:"bu",share:0,price:7.51,yield:90,other:0,cost:842.89,af:3.5,
+  src:"UA az2139 La Paz 2024 winter wheat budget: $7.51/bu, 90 bu, 3.50 AF; total annual costs $1,012.89 minus $170 rent = $842.89.", s:["ua"]},
+ {id:"cot",name:"Upland cotton (alternative)",unit:"lb lint",share:0,price:0.90,yield:1500,other:225,cost:1543.29,af:5,
+  src:"UA az2139 La Paz 2024 upland cotton budget: lint $0.90/lb x 1,500 lb, cottonseed $225/ac as other revenue, 5.00 AF; total annual costs $1,713.29 minus $170 rent = $1,543.29.", s:["ua"]},
+ {id:"sor",name:"Sorghum grain (alternative)",unit:"bu",share:0,price:5.60,yield:100,other:0,cost:739.63,af:2.5,
+  src:"UA az2139 La Paz 2024 sorghum grain budget: $5.60/bu, 100 bu, 2.50 AF; total annual costs $909.63 minus $170 rent = $739.63.", s:["ua"]},
+ {id:"ber",name:"Bermuda grass hay",unit:"ton",share:6,price:175,yield:null,other:0,cost:null,af:null,
+  src:"Price: NASS agpr1026, Arizona other hay, September 2026, $175/ton. No public La Paz cost or yield budget found; enter farm records.", s:["nass"]},
+ {id:"sud",name:"Sudan grass",unit:"ton",share:11,price:175,yield:null,other:0,cost:null,af:null,
+  src:"Price: NASS agpr1026, Arizona other hay, September 2026, $175/ton (assumes Sudan sold as hay). No public La Paz cost or yield budget found; enter farm records.", s:["nass"]},
+ {id:"misc",name:"Miscellaneous (onion, garlic, corn, potato)",unit:"unit",share:21,price:null,yield:null,other:0,cost:null,af:null,
+  src:"No single public La Paz budget covers this mixed group. Enter farm records by crop.", s:[]}
+];
+const QM = {farm:"Quail Mesa Farm, CRIT Lease #6808",lessor:"Colorado River Indian Tribes",grossAc:3999.7,irrAc:3705.1,divAF:8.9055,cuAF:4.72,waterPrice:200,curRent:"",share:100,compRent:170};
+const FARMSRC = [
+ ["Gross 3,999.7 acres, irrigated 3,705.1 acres; 2014 to 2018 crop mix 58% alfalfa, 4% small grain, 6% Bermuda, 11% Sudan, 21% miscellaneous (onion, garlic, corn, potato)","usbr24"],
+ ["Diversion 8.9055 AF per acre and consumptive use 4.72 AF per acre, 5-year averages; fallowing reduced diversion by 32,996 AF and consumptive use by 17,488 AF (section 1.13). CRIT's 2020 table shows 4.89 AF/ac net consumptive use for 2014 to 2018.","usbr11"],
+ ["Water value default $200 per AF: Reclamation paid $3,497,614.40 for 17,488 AF of consumptive use reduction at Quail Mesa in 2019 ($200.00/AF; $944.00 per irrigated acre). The 2020 second-year option was $3,602,542.83, or $972.32 per acre.","pilot"],
+ ["Comparable cash rent $170 per acre: the rent UA includes as a fixed cost in each La Paz County budget.","ua"],
+ ["Current lease rent: not public. Enter it from the lease. Left blank in the sample.",null],
+ ["Lessor share of residual: assumption. Default 100% shows the full rent-paying capacity.",null]
+];
+
+let crops = JSON.parse(JSON.stringify(CROPS0));
+const $ = id => document.getElementById(id);
+const fmt = (v,d=0) => (v==null||!isFinite(v)) ? "n/a" : (v<0?"-":"") + "$" + Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const num = (v,d=0) => (v==null||!isFinite(v)) ? "n/a" : v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const val = id => { const x = $(id).value; return x===""?null:Number(x); };
+const cls = v => v==null?"na":(v<0?"neg":"pos");
+
+function buildTable(){
+  const tb = document.querySelector("#cropTable tbody"); tb.innerHTML="";
+  crops.forEach((c,i)=>{
+    const tr=document.createElement("tr");
+    const f=(k,step)=>`<input class="num" type="number" step="${step}" data-i="${i}" data-k="${k}" value="${c[k]==null?"":c[k]}" title="${c.src.replace(/"/g,'&quot;')}">`;
+    tr.innerHTML=`<td title="${c.src.replace(/"/g,'&quot;')}">${c.name}<br><span class="note">per ${c.unit}</span></td><td>${f("share",1)}</td><td>${f("price",0.01)}</td><td>${f("yield",0.1)}</td><td>${f("other",1)}</td><td>${f("cost",0.01)}</td><td>${f("af",0.1)}</td><td class="out" id="r${i}"></td><td class="out" id="p${i}"></td><td class="out" id="w${i}"></td>`;
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll("input").forEach(el=>el.addEventListener("input",e=>{
+    const c=crops[e.target.dataset.i]; c[e.target.dataset.k]= e.target.value===""?null:Number(e.target.value); calc();
+  }));
+  $("cropSrc").innerHTML = crops.map(c=>`<li><b>${c.name}:</b> ${c.src} ${c.s.map(k=>`<a href="${S[k].u}" target="_blank" rel="noopener">[source]</a>`).join(" ")}</li>`).join("");
+}
+function setFarm(o){ for(const k in o){ $(k).value=o[k]; } }
+
+function calc(){
+  const irr=val("irrAc"), cu=val("cuAF"), wp=val("waterPrice"), cur=val("curRent"), share=val("share"), comp=val("compRent"), div=val("divAF");
+  const waterAc = (cu!=null&&wp!=null)? cu*wp : null;
+  let wSum=0, rSum=0, covered=0, best=null;
+  crops.forEach((c,i)=>{
+    const ok = c.price!=null && c.yield!=null && c.cost!=null;
+    const r = ok ? c.price*c.yield + (c.other||0) - c.cost : null;
+    const p = (r!=null && c.af) ? r/c.af : null;
+    $("r"+i).innerHTML=`<span class="${cls(r)}">${fmt(r)}</span>`;
+    $("p"+i).innerHTML=`<span class="${cls(p)}">${fmt(p)}</span>`;
+    $("w"+i).textContent= fmt(waterAc);
+    c._r=r;
+    if(r!=null && c.share>0){ wSum+=c.share; rSum+=c.share*r; }
+    if(c.share>0) covered += 0;
+    if(r!=null && (best==null || r>best._r)) best=c;
+  });
+  const totShare = crops.reduce((a,c)=>a+(c.share||0),0);
+  const wRes = wSum>0 ? rSum/wSum : null;
+  const incomeRent = (wRes!=null && share!=null) ? Math.max(0,wRes)*share/100 : null;
+  const coverPct = totShare>0 ? wSum/totShare*100 : 0;
+  const farmWater = (waterAc!=null && irr!=null)? waterAc*irr : null;
+  const farmRes = (wRes!=null && irr!=null)? wRes*irr : null;
+  const alf = crops.find(c=>c.id==="alf");
+  const alfPerAF = (alf && alf._r!=null && alf.af)? alf._r/alf.af : null;
+  const alfPerCU = (alf && alf._r!=null && cu)? alf._r/cu : null;
+
+  $("leaseKpis").innerHTML = [
+    [fmt(wRes),"Weighted crop residual per acre (income indicator before lessor share), covering "+num(coverPct)+"% of the crop mix"],
+    [fmt(incomeRent),"Income indicator of rent per acre at a "+(share==null?"n/a":share)+"% lessor share (assumption)"],
+    [fmt(comp),"Comparable cash rent per acre (UA La Paz budget assumption)"],
+    [fmt(waterAc),"Water opportunity value per irrigated acre ("+num(cu,2)+" AF x "+fmt(wp)+")"],
+    [cur==null?"Not entered":fmt(cur),"Current lease rent per acre (from the lease)"],
+    [cur==null?"n/a":fmt(waterAc-cur),"Water opportunity value minus current rent, per acre"]
+  ].map(k=>`<div class="kpi"><div class="v">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("");
+
+  $("waterKpis").innerHTML = [
+    [fmt(wp),"Water value per AF of consumptive use if conserved or leased"],
+    [fmt(alfPerAF),"Alfalfa residual per applied AF (UA budget water)"],
+    [fmt(alfPerCU),"Alfalfa residual per AF of farm consumptive use"],
+    [fmt(farmWater),"Farm-wide water value per year if conserved ("+num(irr,1)+" ac)"],
+    [fmt(farmRes),"Farm-wide crop residual per year at the weighted mix (covered crops only)"],
+    [div==null?"n/a":num(div*(irr||0),0)+" AF","Farm-wide diversion per year at "+num(div,2)+" AF/ac"]
+  ].map(k=>`<div class="kpi"><div class="v">${k[0]}</div><div class="l">${k[1]}</div></div>`).join("");
+
+  const farm=$("farm").value||"This farm";
+  const ratio = (waterAc!=null && wRes!=null && wRes>0)? waterAc/wRes : null;
+  const ratioComp = (waterAc!=null && comp)? waterAc/comp : null;
+  const items = [];
+  items.push(`<b>Legal standard.</b> An agricultural lease of Indian land must pay a fair annual rental at the start of the term, meaning the rent the tract would most probably command in an open and competitive market, unless the tribe chooses to negotiate less (25 CFR 162.222 and 162.003). The figures below are indicators for that discussion, not an appraisal.`);
+  items.push(`<b>Crop income indicator.</b> At public University of Arizona La Paz budget costs, the weighted crop mix leaves ${fmt(wRes)} per acre for land and water before rent (covering ${num(coverPct)}% of the mix with complete public data). Alfalfa leaves ${fmt(alf?alf._r:null)} per acre at ${fmt(alf?alf.price:null,2)} per ton${alf&&alf.price===210?" (NASS Arizona, September 2026)":""}. The UA budgets carry ${fmt(comp)} per acre as cash rent.`);
+  if(waterAc!=null) items.push(`<b>Water value indicator.</b> At ${fmt(wp)} per AF of consumptive use and ${num(cu,2)} AF per acre, each irrigated acre's water is worth ${fmt(waterAc)} per year if conserved${ratio?`, about ${num(ratio,1)} times the crop residual`:""}${ratioComp?` and ${num(ratioComp,1)} times the UA rent figure`:""}. Farm-wide that is ${fmt(farmWater)} per year.`);
+  items.push(cur==null ? `<b>Current rent.</b> The current lease rent is not public and is not assumed here. Enter it from the lease to see the gap to each indicator.` : `<b>Current rent.</b> The lease pays ${fmt(cur)} per acre. Each indicator minus current rent: income indicator ${fmt(incomeRent==null?null:incomeRent-cur)}, UA rent figure ${fmt(comp==null?null:comp-cur)}, water opportunity value ${fmt(waterAc==null?null:waterAc-cur)} per acre.`);
+  items.push(`<b>Negotiating points.</b> Rent adjustments are required for terms over five years (162.223); terms are generally capped at ten years with no renewal option or holdover (162.229); rent may be fixed or share-based (162.222(a)). Lease language on fallowing and water conservation determines whether the tribe can capture water value during the term.`);
+  $("sumList").innerHTML = items.map(x=>`<li>${x}</li>`).join("");
+  $("rptTitle").textContent = "Lease and Water Value Report: " + farm;
+}
+
+function init(){
+  setFarm(QM);
+  $("farmSrc").innerHTML = FARMSRC.map(f=>`<li>${f[0]} ${f[1]?`<a href="${S[f[1]].u}" target="_blank" rel="noopener">[source]</a>`:""}</li>`).join("");
+  $("srcList").innerHTML = Object.keys(S).map(k=>`<li>${L(k)}</li>`).join("");
+  $("rptDate").textContent = new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric",timeZone:"America/Phoenix"});
+  buildTable(); calc();
+  document.querySelectorAll("#inputs input").forEach(el=>el.addEventListener("input",calc));
+  $("printBtn").onclick=()=>window.print();
+  $("qmBtn").onclick=()=>{crops=JSON.parse(JSON.stringify(CROPS0)); setFarm(QM); buildTable(); calc();};
+  $("blankBtn").onclick=()=>{crops=JSON.parse(JSON.stringify(CROPS0)); crops.forEach(c=>c.share=0); setFarm({farm:"",lessor:"",grossAc:"",irrAc:"",divAF:"",cuAF:"",waterPrice:200,curRent:"",share:100,compRent:170}); buildTable(); calc();};
+  window.addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
+}
+init();
+</script>
+</body>
+</html>
