@@ -1,5 +1,5 @@
 /* Offline shell only. Live feeds (NOAA GOES, etc.) are not cached. */
-const CACHE = "agcompass-shell-v9";
+const CACHE = "agcompass-shell-v10";
 const SHELL = [
   "./",
   "./index.html",

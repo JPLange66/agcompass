@@ -17,7 +17,7 @@ Then open `http://localhost:8080/`. Setup / mailer page: `http://localhost:8080/
 
 ## Gila River Farms edition
 
-`gila.html` is a lessor's board for Pima Leasing & Financing Corp., the Gila River Indian Community company that manages agricultural and grazing leases. It reuses the plant board's crop economics (University of Arizona Yuma 2026 budgets, az2178, the same file behind alfalfa, cotton, and durum) and the tribal lease page's residual: price times yield, minus operating cost, with the budget's cash-rent line taken out. Open it from the main board under **Gila River edition**.
+`gila.html` is a demo lessor's calculator for Pima Leasing & Financing Corp. Eight sample blocks load immediately. Every yield, price, cost line, water figure, and rent is editable; new blocks can be added; the browser remembers the edits; Reset demo restores the samples. A Farm HQ report prints to PDF, and the same numbers download as CSV. It reuses the plant board's crop budgets. It reuses the plant board's crop economics (University of Arizona Yuma 2026 budgets, az2178, the same file behind alfalfa, cotton, and durum) and the tribal lease page's residual: price times yield, minus operating cost, with the budget's cash-rent line taken out. Open it from the main board under **Gila River edition**.
 
 After this branch is on `main` and GitHub Pages republishes, the page is at https://jplange66.github.io/agcompass/gila.html
 
