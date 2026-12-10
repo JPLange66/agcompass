@@ -38,11 +38,13 @@ h1, h2, h3, .brand-word { font-family: var(--font); font-weight: 600; letter-spa
 .mast h1 { margin: 0; font-size: 22px; color: var(--cream); }
 .mast .tag { margin: 2px 0 0; color: var(--bronze); font-style: italic; font-size: 13px; }
 nav { display: flex; flex-wrap: wrap; gap: 6px; }
-nav button, .btn {
+nav button, nav a.edition-link, .btn {
   background: transparent; color: var(--cream); border: 1px solid var(--line);
   border-radius: 999px; padding: 6px 12px; font: 600 13px var(--sans);
   cursor: pointer;
 }
+nav a.edition-link { text-decoration: none; display: inline-flex; align-items: center; border-color: var(--bronze); }
+nav a.edition-link:hover { background: var(--bronze); color: var(--navy-deep); }
 nav button[aria-current="page"], .btn.primary {
   background: var(--bronze); color: var(--navy-deep); border-color: var(--bronze);
 }

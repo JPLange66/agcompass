@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ag Compass — Gila River Farms edition</title>
+  <meta name="description" content="A lessor's lease and water board for Pima Leasing and Financing, prepared as an Ag Compass demonstration for Gila River Farms. Sample data only.">
+  <meta name="theme-color" content="#14343a">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/gila.css">
+</head>
+<body>
+  <p class="disclaimer" role="note"><span class="demo-badge">Demo version</span> Demonstration prepared by Lange Global Marketing, LLC. Not affiliated with or endorsed by the Gila River Indian Community, Gila River Farms or Pima Leasing &amp; Financing. Sample data for illustration only. Logos and names identify the intended audience only.</p>
+
+  <header class="mast">
+    <div class="wrap mast-row">
+      <a class="home" href="./">
+        <img src="assets/ag_compass_logo_copper.png" width="40" height="40" alt="Ag Compass">
+        <span>Ag Compass</span>
+      </a>
+      <div class="prepared">
+        <p class="eyebrow">Prepared for Gila River Farms</p>
+        <p class="audience">Pima Leasing &amp; Financing Corp. · the lessor's side of the table</p>
+      </div>
+      <img class="grf-logo" src="assets/gila/gila-river-farms-logo.jpg" width="88" height="84" alt="Gila River Farms logo: cotton boll and wheat, from the farm's public sales site">
+      <div class="mast-actions no-print">
+        <span class="demo-badge">Demo version</span>
+        <button type="button" class="btn" id="reset-demo">Reset demo</button>
+        <button type="button" class="btn print-btn" id="print-btn">Print Farm HQ report</button>
+      </div>
+    </div>
+    <div class="triangle-rule" aria-hidden="true"></div>
+  </header>
+
+  <section class="hero">
+    <img src="assets/gila/sacaton-alfalfa-fields.jpg" alt="Alfalfa fields on the east side of Sacaton, on the Gila River Indian Community, March 2012">
+    <div class="hero-shade"></div>
+    <div class="wrap hero-copy">
+      <p class="eyebrow light">Gila River Indian Community edition</p>
+      <h1>What the land can pay, and what the water is worth</h1>
+      <p>A demo of the lessor's calculator for farm ground near Sacaton and Casa Blanca. The sample blocks are already filled in. Change any number and the rent, the profit, and the Farm HQ report update together.</p>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="map-section no-print" aria-label="Community map">
+      <div class="section-head">
+        <div>
+          <h2>Land, water, and sample leases</h2>
+          <p class="lede">Satellite view of the reservation. District lines are Census boundaries. The blue wash, the farm outline, and the lease blocks are labeled approximations. Tap a block or use the list.</p>
+        </div>
+        <div class="zoom-row">
+          <button type="button" class="btn" id="zoom-fields">Sacaton fields</button>
+          <button type="button" class="btn" id="zoom-reservation">Whole reservation</button>
+        </div>
+      </div>
+      <div class="map-frame">
+        <div class="map-stage">
+          <div id="map" role="region" aria-label="Interactive map of the Gila River Indian Community"></div>
+          <button type="button" id="map-lock" class="map-lock">Tap to pan the map</button>
+        </div>
+        <p id="map-error" class="map-error" hidden></p>
+        <div class="map-tools">
+          <div class="basemap" role="group" aria-label="Basemap">
+            <button type="button" data-basemap="imagery" aria-pressed="true">Satellite</button>
+            <button type="button" data-basemap="topo" aria-pressed="false">Topo</button>
+          </div>
+          <fieldset>
+            <legend>Overlays</legend>
+            <label><input type="checkbox" data-layer="reservation" checked> Reservation</label>
+            <label><input type="checkbox" data-layer="districts" checked> Seven districts</label>
+            <label><input type="checkbox" data-layer="river" checked> River locator</label>
+            <label><input type="checkbox" data-layer="pmip" checked> P-MIP, approximate</label>
+            <label><input type="checkbox" data-layer="enterprise" checked> Gila River Farms area</label>
+            <label><input type="checkbox" data-layer="blocks" checked> Sample blocks</label>
+          </fieldset>
+        </div>
+      </div>
+      <p class="fine">Imagery tiles need a network. The boundaries are saved with the page. Esri World Imagery is the default; World Topo Map is the alternate. District acres on the map are Census land area, not farmed area.</p>
+    </section>
+
+    <section class="calc-section no-print" id="calculator" aria-label="Lease calculator">
+      <div class="section-head">
+        <div>
+          <h2>Lease calculator</h2>
+          <p class="lede">Eight sample blocks are loaded. Edit any figure, add a block, or delete one. Reset demo puts the samples back. Numbers stay in this browser.</p>
+        </div>
+        <button type="button" class="btn solid" id="add-block">Add a block</button>
+      </div>
+      <div id="farm-bar" class="farm-bar" aria-live="polite"></div>
+      <div class="calc-grid">
+        <div>
+          <div id="block-list" class="block-list" role="listbox" aria-label="Blocks"></div>
+          <form id="block-form" class="block-form" autocomplete="off"></form>
+        </div>
+        <div id="results" class="results-card" aria-live="polite"></div>
+      </div>
+      <details class="budget-check" id="budget-check">
+        <summary>Budget check for this block's water</summary>
+        <p class="fine">The six Yuma 2026 crops at their published defaults, using this block's acres and allotment. Your edits above are not in this table.</p>
+        <div id="budget-table" class="table-wrap"></div>
+      </details>
+    </section>
+
+    <section class="report-section" id="report" aria-label="Farm HQ report">
+      <div class="section-head no-print">
+        <div>
+          <h2>Farm HQ report</h2>
+          <p class="lede">Choose the blocks to send, add your name and a note, then print. On a phone, Print opens the share sheet, where you can save a PDF.</p>
+        </div>
+        <div class="zoom-row">
+          <button type="button" class="btn solid" id="print-btn-2">Print or save PDF</button>
+          <button type="button" class="btn" id="csv-btn">Download CSV</button>
+        </div>
+      </div>
+      <div class="report-setup no-print">
+        <label class="field">Prepared by<input id="prepared-by" type="text" placeholder="Your name"></label>
+        <label class="field">Date<input id="report-date" type="text" placeholder="Today"></label>
+        <label class="field field-wide">Notes for Farm HQ<textarea id="report-notes" rows="3" placeholder="What you want headquarters to look at"></textarea></label>
+        <fieldset class="include-set">
+          <legend>Blocks in the report</legend>
+          <div id="include-list"></div>
+        </fieldset>
+      </div>
+      <article id="hq-report" class="hq-report"></article>
+    </section>
+
+    <section class="place no-print">
+      <h2>The river and the ditch</h2>
+      <div class="photo-row">
+        <figure>
+          <img src="assets/gila/olberg-bridge-gila-river.jpg" alt="The Gila River, the Olberg Bridge, and Sacaton Dam, looking east, September 2014">
+          <figcaption>Olberg Bridge and Sacaton Dam on the Gila, east of Sacaton. Chris English, 2014, CC BY-SA 3.0.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/gila/santan-canal-bridge.jpg" alt="San Tan Canal bridge on the Gila River Indian Community, 2016">
+          <figcaption>San Tan Canal bridge. Jon Roanhaus, 2016, CC BY-SA 3.0.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sources no-print" id="sources">
+      <h2>Sources and what was approximated</h2>
+      <ul>
+        <li><strong>Reservation and the seven districts.</strong> U.S. Census Bureau TIGERweb, American Indian, Alaska Native, and Native Hawaiian Areas, current vintage, area code 1310. These are the Census tribal subdivisions (Districts 1–7), simplified slightly for the web. They are not a GRIC survey plat. Community names (Blackwater, Hashen Kehk, Sacaton, Santan, Casa Blanca, Komatke / Laveen, Maricopa Colony) are from <a href="https://www.gilariver.org/index.php/districts">gilariver.org</a> and <a href="https://www.gricdeq.org/community-facts">gricdeq.org</a>. District 6 is Komatke on the Community site and Laveen on the DEQ page; both names are shown.</li>
+        <li><strong>P-MIP.</strong> The blue areas are a valley sketch: about 1.7 km either side of a hand-drawn river locator, clipped to Census districts. They are not the Pima-Maricopa Irrigation Project's as-built maps. The 1997 programmatic study described a system for up to 146,330 acres. In a 2019 Irrigation Leader interview, David DeJong described about 75,000 acres irrigated at one time or another, a sustainable figure near 77,000, and about 32,000 acres then being irrigated. The four belts on this map are a picture of the valley floor in that range, not a measurement of any of those figures. The Casa Blanca lateral description is from the Bureau of Reclamation's 2019 draft environmental assessment.</li>
+        <li><strong>Gila River Farms area.</strong> A rectangle near Sacaton sized to the 10,743 harvested acres stated on <a href="https://gilariverfarmssales.com/">gilariverfarmssales.com</a>. The sales office on that page is 220 N. Old Hwy 93, Sacaton. Not a tract map.</li>
+        <li><strong>River locator.</strong> A schematic line through the valley, passing the Olberg Bridge at the photograph's coordinates. Not the National Hydrography Dataset.</li>
+        <li><strong>Sample blocks.</strong> Eight invented leases, together about 11,900 acres, standing in for a slice of the roughly 35,000 farmed acres Pima Leasing &amp; Financing is described as managing. Shapes, acreages, and water allotments are sample data. Duties run from 2.0 to 5.0 acre-feet per acre so the water limit changes the answer. They are not PLFC leases and not P-MIP delivery records.</li>
+        <li><strong>Calculator.</strong> Each block has a crop, yield, price, and eight operating-cost lines (seed, fertilizer, chemicals, labor, fuel and repairs, equipment, custom work, overhead), plus water use, an irrigation charge, a water value, and a rent. The lines start from <a href="https://repository.arizona.edu/handle/10150/679419">University of Arizona Cooperative Extension az2178</a> (January 2026). The budget's $250 cash rent is the sample rent, not a cost. Alfalfa's price is NASS Arizona, September 2026, $210/ton (<a href="https://esmis.nal.usda.gov/sites/default/release-files/796128/agpr1026.pdf">agpr1026</a>). Net per acre = price × yield − operating lines − irrigation charge. Fair rent is 25% to 50% of that residual after the allotment is applied. Edits stay in this browser. Reset demo restores the samples.</li>
+        <li><strong>Water value.</strong> <a href="https://www.usbr.gov/lc/region/programs/PilotSysConsProg/pilotsystem.html">Reclamation's Pilot System Conservation Program</a>: $200 per acre-foot of consumptive use at Quail Mesa in 2019. Editable. Not a GRIC figure.</li>
+        <li><strong>Fair annual rental.</strong> <a href="https://www.ecfr.gov/current/title-25/chapter-I/subchapter-H/part-162">25 CFR Part 162</a>, including 162.003 and 162.222. The range on this page is a discussion indicator, not that determination.</li>
+        <li><strong>Logo.</strong> Saved from <a href="https://gilariverfarmssales.com/">gilariverfarmssales.com</a> (the image the sales site serves as its logo). Used only to identify the intended audience.</li>
+        <li><strong>Photographs.</strong> Alfalfa fields east of Sacaton and the Olberg Bridge view: Chris English, Wikimedia Commons, CC BY-SA 3.0. San Tan Canal bridge: Jon Roanhaus, Wikimedia Commons, CC BY-SA 3.0. Copies in this repository are resized. Originals: <a href="https://commons.wikimedia.org/wiki/File:Sacaton,_AZ,_Alfalfa_Fields_E_Side_of_Sacaton,_2012_-_panoramio.jpg">alfalfa</a>, <a href="https://commons.wikimedia.org/wiki/File:2014,_View_E,_the_GIla_River_and_Olberg_Bridge_and_Sacaton_Dam_-_panoramio.jpg">Olberg</a>, <a href="https://commons.wikimedia.org/wiki/File:San_Tan_Canal_Bridge_NRHP_88001622_Pinal_County,_AZ.jpg">San Tan Canal</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <p>Ag Compass by Lange Global Marketing, LLC. This Gila River Farms edition is a working demonstration for a lessor's conversation. It is not financial, legal, appraisal, agronomic, water-rights, or lending advice.</p>
+      <p>Demonstration prepared by Lange Global Marketing, LLC. Not affiliated with or endorsed by the Gila River Indian Community, Gila River Farms or Pima Leasing &amp; Financing. Sample data for illustration only.</p>
+      <p><a href="./">Back to the Ag Compass board</a></p>
+    </div>
+  </footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="js/gila.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
